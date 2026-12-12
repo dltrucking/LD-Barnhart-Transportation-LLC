@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LD Barnhart Transportation LLC | Family-Owned Freight Hauling</title>
+  <meta name="description" content="LD Barnhart Transportation LLC is a family-owned trucking company run by Dick and Lorie. Dependable, on-time freight hauling with honest pricing.">
+
+  <!-- How the site looks when the link is shared in a text or on Facebook -->
+  <meta property="og:title" content="LD Barnhart Transportation LLC | Family-Owned Freight Hauling">
+  <meta property="og:description" content="Dependable, on-time freight hauling from a family that answers the phone.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Fonts live in the /fonts folder, so the site doesn't depend on Google -->
+  <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="LD Barnhart Transportation home">
+        <span class="logo-mark">LD</span>
+        <span class="logo-text">Barnhart<small>Transportation LLC</small></span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-small">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero grain">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Family Owned &amp; Operated</p>
+          <h1>Freight that shows up <span class="accent">on time.</span></h1>
+          <p class="lead">
+            LD Barnhart Transportation moves your load safely and on schedule, with a real person
+            on the other end of the phone every mile of the way.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Request a Free Quote</a>
+            <!-- PLACEHOLDER: change both the tel: link and the number shown -->
+            <a href="tel:+15550000000" class="btn btn-ghost">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+              (555) 000-0000
+            </a>
+          </div>
+        </div>
+
+        <!-- ===== Hero illustration: semi truck on a dirt road =====
+             Everything is drawn with SVG shapes, so there are no image files.
+             Parts with class="spin", "road-scroll", "puff" and "truck-body"
+             are animated in style.css. -->
+        <div class="hero-art">
+          <svg viewBox="0 0 880 420" role="img" aria-label="An LD Barnhart Transportation semi truck kicking up dust on a dirt road">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#bfe1f3"/>
+                <stop offset="0.75" stop-color="#fbefd8"/>
+              </linearGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e6f5fd"/>
+                <stop offset="1" stop-color="#86b9d6"/>
+              </linearGradient>
+              <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e2693a"/>
+                <stop offset="1" stop-color="#b0431d"/>
+              </linearGradient>
+              <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6f7f8"/>
+                <stop offset="0.5" stop-color="#b4bbc1"/>
+                <stop offset="1" stop-color="#eef1f3"/>
+              </linearGradient>
+              <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#ece5d8"/>
+              </linearGradient>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3"/>
+              </filter>
+              <clipPath id="panel"><rect width="880" height="420" rx="28"/></clipPath>
+
+              <!-- One wheel, drawn around (0,0). Reused 5 times with <use>. -->
+              <g id="wheel">
+                <circle r="31" fill="#2a2420"/>
+                <circle r="24" fill="#3c342e"/>
+                <circle r="17" fill="url(#chrome)"/>
+                <g class="spin" fill="#5a6168">
+                  <circle cx="11.5" cy="0" r="2"/>
+                  <circle cx="5.75" cy="9.96" r="2"/>
+                  <circle cx="-5.75" cy="9.96" r="2"/>
+                  <circle cx="-11.5" cy="0" r="2"/>
+                  <circle cx="-5.75" cy="-9.96" r="2"/>
+                  <circle cx="5.75" cy="-9.96" r="2"/>
+                </g>
+                <circle r="6" fill="#7b838a"/>
+              </g>
+
+              <!-- Pebbles and ruts on the road (repeated twice so it can scroll forever) -->
+              <g id="pebbles">
+                <path d="M0 372 Q220 366 440 370 T880 368" stroke="#a46f3d" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round" stroke-dasharray="70 30"/>
+                <path d="M0 402 Q220 396 440 400 T880 398" stroke="#a46f3d" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round" stroke-dasharray="110 40"/>
+                <g fill="#9b6536">
+                  <ellipse cx="40" cy="386" rx="5" ry="3"/><ellipse cx="160" cy="412" rx="4" ry="2.5"/>
+                  <ellipse cx="290" cy="384" rx="6" ry="3.5"/><ellipse cx="410" cy="410" rx="3" ry="2"/>
+                  <ellipse cx="530" cy="388" rx="5" ry="3"/><ellipse cx="650" cy="414" rx="6" ry="3"/>
+                  <ellipse cx="760" cy="382" rx="4" ry="2.5"/><ellipse cx="850" cy="406" rx="5" ry="3"/>
+                </g>
+                <g fill="#e8c897">
+                  <ellipse cx="100" cy="394" rx="4" ry="2"/><ellipse cx="230" cy="404" rx="3" ry="1.8"/>
+                  <ellipse cx="350" cy="392" rx="5" ry="2.5"/><ellipse cx="480" cy="380" rx="3" ry="1.8"/>
+                  <ellipse cx="590" cy="402" rx="4" ry="2"/><ellipse cx="710" cy="394" rx="5" ry="2.5"/>
+                  <ellipse cx="820" cy="386" rx="3" ry="1.8"/>
+                </g>
+              </g>
+            </defs>
+
+            <g clip-path="url(#panel)">
+              <!-- sky + sun + clouds -->
+              <rect width="880" height="420" fill="url(#sky)"/>
+              <circle cx="735" cy="92" r="80" fill="#ffd88a" opacity=".3"/>
+              <circle cx="735" cy="92" r="46" fill="#ffd27a"/>
+              <g fill="#ffffff" opacity=".85">
+                <path d="M120 92 a22 22 0 0 1 40 -12 a28 28 0 0 1 52 8 a18 18 0 0 1 6 34 H128 a18 18 0 0 1 -8 -30z"/>
+                <path d="M470 60 a16 16 0 0 1 30 -8 a22 22 0 0 1 40 6 a14 14 0 0 1 4 26 H476 a14 14 0 0 1 -6 -24z"/>
+              </g>
+
+              <!-- far mesas and near hills -->
+              <path d="M0 262 H58 L80 220 H172 L194 262 H330 L350 236 H420 L442 262 H560 L586 206 H702 L728 262 H880 V320 H0 Z" fill="#ecd0a8"/>
+              <path d="M0 296 Q120 256 240 284 T480 278 T720 276 T880 282 V340 H0 Z" fill="#ddb684"/>
+              <!-- little shrubs -->
+              <g fill="#9aa564">
+                <ellipse cx="60" cy="292" rx="16" ry="8"/><ellipse cx="78" cy="295" rx="10" ry="6"/>
+                <ellipse cx="420" cy="284" rx="13" ry="7"/><ellipse cx="804" cy="286" rx="15" ry="7"/>
+              </g>
+
+              <!-- dirt road -->
+              <path d="M0 330 Q220 318 440 326 T880 322 V420 H0 Z" fill="#c99459"/>
+              <path d="M0 330 Q220 318 440 326 T880 322" stroke="#b07a42" stroke-width="3" fill="none"/>
+              <g class="road-scroll">
+                <use href="#pebbles"/>
+                <use href="#pebbles" x="880"/>
+              </g>
+
+              <!-- shadow under the truck -->
+              <ellipse cx="480" cy="362" rx="380" ry="12" fill="#5f3c1e" opacity=".3" filter="url(#soft)"/>
+
+              <!-- dust cloud behind the truck -->
+              <g fill="#ecd9b8" filter="url(#soft)">
+                <circle cx="40" cy="330" r="40" opacity=".8"/>
+                <circle cx="95" cy="342" r="28" opacity=".85"/>
+                <circle cx="10" cy="300" r="34" opacity=".6"/>
+                <circle class="puff" cx="150" cy="345" r="22"/>
+                <circle class="puff" cx="140" cy="335" r="26" style="animation-delay:-.8s"/>
+                <circle class="puff" cx="150" cy="350" r="18" style="animation-delay:-1.6s"/>
+              </g>
+
+              <!-- ===== the truck (moved right 70, down 30) ===== -->
+              <g transform="translate(70 30)">
+                <g class="truck-body">
+                  <!-- trailer -->
+                  <rect x="40" y="100" width="430" height="170" rx="6" fill="url(#box)" stroke="#2b2420" stroke-width="3"/>
+                  <path d="M80 106V266M120 106V266M160 106V266M200 106V266M240 106V266M280 106V266M320 106V266M360 106V266M400 106V266M440 106V266" stroke="#e6dece" stroke-width="2"/>
+                  <rect x="42" y="102" width="426" height="7" fill="#dcd3c3"/>
+                  <text x="255" y="178" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif"
+                        font-weight="800" font-size="70" textLength="340" lengthAdjust="spacingAndGlyphs"><tspan fill="#b9481b">LD</tspan><tspan fill="#2b2420"> BARNHART</tspan></text>
+                  <text x="255" y="210" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700"
+                        font-size="24" letter-spacing="7" fill="#2b2420">TRANSPORTATION LLC</text>
+                  <text x="255" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600"
+                        font-size="11" letter-spacing="3" fill="#806f5d">FAMILY OWNED · DEPENDABLE HAULING</text>
+                  <rect x="43" y="232" width="424" height="10" fill="#b9481b"/>
+                  <rect x="43" y="244" width="424" height="4" fill="#f2b134"/>
+                  <rect x="40" y="268" width="430" height="12" fill="#3a322c"/>
+                  <!-- rear bumper, mud flap, landing gear -->
+                  <rect x="34" y="280" width="9" height="28" fill="#3a322c"/>
+                  <rect x="28" y="304" width="30" height="6" rx="2" fill="#b9481b"/>
+                  <rect x="70" y="282" width="10" height="44" rx="2" fill="#1f1a17"/>
+                  <rect x="400" y="280" width="8" height="40" fill="#6d645d"/>
+                  <rect x="393" y="318" width="22" height="6" rx="2" fill="#4a423c"/>
+
+                  <!-- tractor frame -->
+                  <rect x="468" y="266" width="300" height="18" fill="#2b2420"/>
+
+                  <!-- exhaust stack + smoke -->
+                  <rect x="571" y="40" width="11" height="200" rx="4" fill="url(#chrome)" stroke="#8a9096"/>
+                  <rect x="568" y="150" width="17" height="54" rx="3" fill="#d6dadd" stroke="#8a9096"/>
+                  <g fill="#9b938a">
+                    <circle class="puff smoke" cx="582" cy="30" r="8"/>
+                    <circle class="puff smoke" cx="588" cy="26" r="10" style="animation-delay:-1s"/>
+                  </g>
+
+                  <!-- sleeper + roof fairing -->
+                  <path d="M500 112 Q520 84 582 82 V112 Z" fill="url(#paint)" stroke="#7a2e14" stroke-width="2"/>
+                  <path d="M478 274 V138 Q478 112 504 110 H582 V274 Z" fill="url(#paint)" stroke="#7a2e14" stroke-width="2"/>
+                  <rect x="496" y="134" width="42" height="20" rx="4" fill="url(#glass)" stroke="#7a2e14" stroke-width="2"/>
+                  <g fill="#ffbf3f">
+                    <circle cx="540" cy="88" r="3"/><circle cx="555" cy="86" r="3"/><circle cx="570" cy="85" r="3"/>
+                  </g>
+
+                  <!-- cab -->
+                  <path d="M582 274 V110 H640 Q652 110 657 122 L676 200 V274 Z" fill="url(#paint)" stroke="#7a2e14" stroke-width="2"/>
+                  <path d="M594 126 H637 Q644 126 647 134 L662 194 H594 Z" fill="url(#glass)" stroke="#7a2e14" stroke-width="2"/>
+                  <path d="M604 132 H616 L604 172 Z" fill="#ffffff" opacity=".55"/>
+                  <path d="M589 120 V262 H668" stroke="#8f3618" stroke-width="2" fill="none" opacity=".7"/>
+                  <rect x="648" y="210" width="12" height="4" rx="2" fill="#eef1f3"/>
+                  <path d="M660 142 L676 134" stroke="#2b2420" stroke-width="3"/>
+                  <rect x="674" y="118" width="8" height="32" rx="2" fill="#2b2420"/>
+
+                  <!-- hood, grille, headlight, bumper -->
+                  <path d="M676 200 H752 Q766 200 769 214 L774 274 H676 Z" fill="url(#paint)" stroke="#7a2e14" stroke-width="2"/>
+                  <path d="M682 214 H762" stroke="#8f3618" stroke-width="2" opacity=".5"/>
+                  <!-- cream + yellow pinstripe down the whole tractor -->
+                  <rect x="479" y="236" width="296" height="7" fill="#f6ead6"/>
+                  <rect x="479" y="245" width="296" height="3" fill="#f2b134"/>
+                  <path d="M676 274 A42 42 0 0 1 760 274 Z" fill="#2b2420"/>
+                  <rect x="766" y="204" width="15" height="68" rx="3" fill="url(#chrome)" stroke="#8a9096"/>
+                  <path d="M768 214H779M768 222H779M768 230H779M768 238H779M768 246H779M768 254H779M768 262H779" stroke="#8a9096"/>
+                  <rect x="752" y="212" width="13" height="11" rx="2" fill="#fff3c4" stroke="#8a9096"/>
+                  <rect x="742" y="270" width="48" height="14" rx="4" fill="url(#chrome)" stroke="#8a9096"/>
+
+                  <!-- fuel tank -->
+                  <rect x="612" y="262" width="58" height="30" rx="15" fill="url(#chrome)" stroke="#8a9096"/>
+                  <path d="M626 264V290M656 264V290" stroke="#9aa1a7"/>
+                </g>
+
+                <!-- wheels (outside truck-body so they don't bob) -->
+                <use href="#wheel" x="115" y="300"/>
+                <use href="#wheel" x="185" y="300"/>
+                <use href="#wheel" x="510" y="300"/>
+                <use href="#wheel" x="578" y="300"/>
+                <use href="#wheel" x="718" y="300"/>
+              </g>
+
+              <!-- a little dust in front of the rear wheels -->
+              <g fill="#ecd9b8" opacity=".7" filter="url(#soft)">
+                <circle cx="120" cy="362" r="16"/>
+                <circle cx="70" cy="366" r="20"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- stats card -->
+      <div class="container">
+        <!-- PLACEHOLDER: check these claims with Dick & Lorie before going live -->
+        <div class="stats">
+          <div class="stat"><strong>Family</strong><span>Owned &amp; Operated</span></div>
+          <div class="stat"><strong>Free</strong><span>No-Hassle Quotes</span></div>
+          <div class="stat"><strong>Licensed</strong><span>&amp; Fully Insured</span></div>
+          <div class="stat"><strong>On Time</strong><span>Every Delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="eyebrow">What We Do</p>
+        <h2>Hauling built around your schedule</h2>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M4 12h24v20H4zM28 19h8.5L43 26v6H28z"/><circle cx="12" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><path d="M32 23h4l3 3"/></svg>
+            </div>
+            <h3>Full Truckload</h3>
+            <p>A dedicated trailer for your freight, straight from pickup to delivery with no extra stops.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M6 24h16v16H6zM26 24h16v16H26zM16 8h16v16H16z"/><path d="M14 24v5M34 24v5M24 8v5"/></svg>
+            </div>
+            <h3>Partial Loads</h3>
+            <p>Smaller shipments moved efficiently, so you only pay for the space you need.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M10 42c0-14 26-10 26-22" stroke-dasharray="4 4"/><circle cx="10" cy="42" r="3"/><path d="M36 4a7 7 0 0 1 7 7c0 6-7 12-7 12s-7-6-7-12a7 7 0 0 1 7-7z"/><circle cx="36" cy="11" r="2"/></svg>
+            </div>
+            <h3>Regional &amp; Long Haul</h3>
+            <p>Local, regional or cross-country routes, planned for the safest and fastest trip.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="16"/><path d="M24 18v9l6 4M19 5h10M24 5v6"/></svg>
+            </div>
+            <h3>Time-Sensitive Freight</h3>
+            <p>Tight deadline? We'll tell you honestly what we can do, and then we'll do it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- dirt edge going into the brown section -->
+    <div class="edge edge-into-dirt" aria-hidden="true">
+      <svg viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 30V20L28 23L52 13L80 21L108 11L140 19L168 9L204 18L232 12L266 22L298 10L330 19L362 13L394 23L424 11L456 18L488 9L520 20L552 14L584 22L616 10L648 19L680 12L714 21L744 11L778 19L810 13L842 22L874 10L906 18L938 12L968 21L1000 14V30Z"/></svg>
+    </div>
+
+    <!-- ============ WHY US ============ -->
+    <section class="section section-dirt grain grain-light" id="why">
+      <div class="container why">
+        <div>
+          <p class="eyebrow">Why LD Barnhart</p>
+          <h2>Big-company reliability. Small-town care.</h2>
+          <p class="lead-dark">
+            When you call us, you talk to the owners. We treat every load like it's our own,
+            because it's our name on the side of the truck.
+          </p>
+        </div>
+
+        <ul class="checks">
+          <li><strong>Straight answers</strong>Updates from the people actually running your load.</li>
+          <li><strong>Safety first</strong>Well-kept equipment and careful, professional driving.</li>
+          <li><strong>Honest pricing</strong>Clear quotes up front, with no surprise fees.</li>
+          <li><strong>Our word is good</strong>We pick up when we say we will and deliver when we say we will.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="edge edge-out-of-dirt" aria-hidden="true">
+      <svg viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 0V12L30 8L58 18L88 10L118 20L150 9L180 17L212 11L244 21L274 9L308 18L338 12L370 22L402 10L434 19L466 13L498 22L528 10L560 17L592 9L626 20L656 12L688 21L720 10L752 18L784 12L816 22L848 11L880 19L912 9L944 18L974 12L1000 20V0Z"/></svg>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-cream grain" id="about">
+      <div class="container about">
+        <div>
+          <p class="eyebrow">Our Story</p>
+          <h2>Meet Dick &amp; Lorie</h2>
+          <p>
+            LD Barnhart Transportation is a family business started by Dick and Lorie. It's built on
+            hard work, straight talk and the belief that in this business, your word is everything.
+          </p>
+          <p>
+            Whether you're shipping one load or running a regular route, we'd love to earn your
+            business and keep it.
+          </p>
+          <p class="signature">Dick &amp; Lorie</p>
+        </div>
+
+        <!-- PLACEHOLDER: swap this whole <figure> for a real photo, e.g.
+             <img src="images/dick-and-lorie.jpg" alt="Dick and Lorie next to their truck"> -->
+        <figure class="photo-frame">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15h8l3-5h14l3 5h8v24H6z"/><circle cx="24" cy="26" r="7"/></svg>
+            <span>Photo of Dick &amp; Lorie coming soon</span>
+          </div>
+          <figcaption>The family behind LD Barnhart Transportation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Got a load that needs to move?</h2>
+          <p>Tell us where it's going. We'll get you a straight answer fast.</p>
+        </div>
+        <a href="#contact" class="btn btn-dark">Get a Free Quote</a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk about your load</h2>
+          <p>Fill out the form or give us a call. We'll get back to you quickly.</p>
+
+          <!-- PLACEHOLDER: real phone, email, location and hours go here -->
+          <ul class="contact-list">
+            <li><span>Phone</span> <a href="tel:+15550000000">(555) 000-0000</a></li>
+            <li><span>Email</span> <a href="mailto:loriebarnhart1969@gmail.com">loriebarnhart1969@gmail.com</a></li>
+            <li><span>Based in</span> City, State</li>
+            <li><span>Hours</span> Call for availability</li>
+          </ul>
+        </div>
+
+        <form class="form" id="quote-form">
+          <label>Name
+            <input type="text" name="name" required autocomplete="name" placeholder="Your name">
+          </label>
+          <label>Phone or Email
+            <input type="text" name="contact" required placeholder="How should we reach you?">
+          </label>
+          <div class="row">
+            <label>Pickup Location
+              <input type="text" name="pickup" placeholder="City, State">
+            </label>
+            <label>Delivery Location
+              <input type="text" name="delivery" placeholder="City, State">
+            </label>
+          </div>
+          <label>Tell us about your load
+            <textarea name="details" rows="4" placeholder="What is it, how much does it weigh, and when does it need to be there?"></textarea>
+          </label>
+          <button type="submit" class="btn">Send Request</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="tread" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="logo">
+          <span class="logo-mark">LD</span>
+          <span class="logo-text">Barnhart<small>Transportation LLC</small></span>
+        </a>
+        <p class="footer-tag">Family owned. Driven to deliver.</p>
+      </div>
+      <div class="footer-right">
+        <!-- PLACEHOLDER: add their real USDOT / MC numbers once they have them -->
+        <p class="dot-numbers">USDOT #0000000 &middot; MC #000000</p>
+        <p class="copy">&copy; <span id="year">2026</span> LD Barnhart Transportation LLC. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
