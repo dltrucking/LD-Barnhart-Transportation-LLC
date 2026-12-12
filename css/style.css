@@ -1,5 +1,5 @@
 /* ==========================================================
-   LD Barnhart Transportation LLC - main stylesheet
+   L & D Barnhart Transportation LLC - main stylesheet
    Bright, clean base with earthy "dirt road" accents.
    All colors live here so they're easy to change in one place.
    ========================================================== */
@@ -516,3 +516,15 @@ h1, h2, h3 {
   .spin, .road-scroll, .truck-body, .puff { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- photo.html: real truck photo in the hero ---------- */
+.hero-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -20px rgba(61, 43, 31, 0.45), 0 0 0 6px var(--white);
+}
+.about-solo { grid-template-columns: 1fr; max-width: 760px; }

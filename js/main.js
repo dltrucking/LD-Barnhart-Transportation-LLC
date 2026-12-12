@@ -1,5 +1,5 @@
 // ==========================================================
-// LD Barnhart Transportation - small bits of interactivity
+// L & D Barnhart Transportation - small bits of interactivity
 // ==========================================================
 
 // 1) Mobile menu: open/close when the hamburger is clicked

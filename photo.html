@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!-- photo.html: same site as index.html, but the top of the page shows the real truck photo. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L &amp; D Barnhart Transportation LLC | Hotshot &amp; Flatbed Hauling</title>
+  <meta name="description" content="L &amp; D Barnhart Transportation LLC is a family-owned hotshot and flatbed hauling company in Elma, Washington, run by Dick and Lorie.">
+
+  <!-- How the site looks when the link is shared in a text or on Facebook -->
+  <meta property="og:title" content="L &amp; D Barnhart Transportation LLC | Hotshot &amp; Flatbed Hauling">
+  <meta property="og:description" content="Dependable, on-time freight hauling from a family that answers the phone.">
+  <meta property="og:type" content="website">
+
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://dltrucking.github.io/LD-Barnhart-Transportation-LLC/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Fonts live in the /fonts folder, so the site doesn't depend on Google -->
+  <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="L &amp; D Barnhart Transportation home">
+        <span class="logo-mark">L&amp;D</span>
+        <span class="logo-text">Barnhart<small>Transportation LLC</small></span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-small">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero grain">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Hotshot &amp; Flatbed Hauling &middot; Elma, WA</p>
+          <h1>Freight that shows up <span class="accent">on time.</span></h1>
+          <p class="lead">
+            L &amp; D Barnhart Transportation moves your load safely and on schedule, with a real person
+            on the other end of the phone every mile of the way.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Request a Free Quote</a>
+            
+            <a href="tel:+13604709210" class="btn btn-ghost">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+              (360) 470-9210
+            </a>
+          </div>
+        </div>
+
+        <!-- This version of the page shows the real photo instead of the drawing -->
+        <div class="hero-art">
+          <img class="hero-photo" src="images/our-truck.jpg" width="717" height="645"
+               alt="L &amp; D Barnhart Transportation's black Ram dually pickup hooked to a long gooseneck flatbed trailer">
+        </div>
+      </div>
+
+      <!-- stats card -->
+      <div class="container">
+        <!-- PLACEHOLDER: check these claims with Dick & Lorie before going live -->
+        <div class="stats">
+          <div class="stat"><strong>Family</strong><span>Owned &amp; Operated</span></div>
+          <div class="stat"><strong>Free</strong><span>No-Hassle Quotes</span></div>
+          <div class="stat"><strong>Licensed</strong><span>&amp; Fully Insured</span></div>
+          <div class="stat"><strong>On Time</strong><span>Every Delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="eyebrow">What We Do</p>
+        <h2>Hauling built around your schedule</h2>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M3 30h24v-6H3zM27 30V20h7l5 5v5h-5"/><path d="M3 24V18M27 20l-4 4"/><circle cx="10" cy="34" r="3.5"/><circle cx="33" cy="34" r="3.5"/><path d="M14 34h15M37 34h8"/></svg>
+            </div>
+            <h3>Hotshot Delivery</h3>
+            <p>Fast, dedicated runs for time-sensitive loads that can't wait around for a full semi.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M4 30h30l6-10h5M34 30v-3"/><rect x="8" y="20" width="20" height="10"/><path d="M14 18v14M22 18v14"/><circle cx="12" cy="36" r="3"/><circle cx="22" cy="36" r="3"/></svg>
+            </div>
+            <h3>Flatbed &amp; Gooseneck</h3>
+            <p>Open-deck hauling for lumber, building materials and loads that need to go on from the side or top.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M6 36h22v-8H14l-4-8H6z"/><path d="M28 30l10-12 6 4"/><path d="M44 22v6h-6"/><circle cx="11" cy="38" r="4"/><circle cx="23" cy="38" r="4"/></svg>
+            </div>
+            <h3>Equipment &amp; Machinery</h3>
+            <p>Tractors, small equipment and machinery, loaded carefully and strapped down right.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M10 42c0-14 26-10 26-22" stroke-dasharray="4 4"/><circle cx="10" cy="42" r="3"/><path d="M36 4a7 7 0 0 1 7 7c0 6-7 12-7 12s-7-6-7-12a7 7 0 0 1 7-7z"/><circle cx="36" cy="11" r="2"/></svg>
+            </div>
+            <h3>Local &amp; Long Distance</h3>
+            <p>Quick local runs out of Elma or longer trips across the region and beyond.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- dirt edge going into the brown section -->
+    <div class="edge edge-into-dirt" aria-hidden="true">
+      <svg viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 30V20L28 23L52 13L80 21L108 11L140 19L168 9L204 18L232 12L266 22L298 10L330 19L362 13L394 23L424 11L456 18L488 9L520 20L552 14L584 22L616 10L648 19L680 12L714 21L744 11L778 19L810 13L842 22L874 10L906 18L938 12L968 21L1000 14V30Z"/></svg>
+    </div>
+
+    <!-- ============ WHY US ============ -->
+    <section class="section section-dirt grain grain-light" id="why">
+      <div class="container why">
+        <div>
+          <p class="eyebrow">Why L &amp; D Barnhart</p>
+          <h2>Big-company reliability. Small-town care.</h2>
+          <p class="lead-dark">
+            When you call us, you talk to the owners. We treat every load like it's our own,
+            because it's our name on the side of the truck.
+          </p>
+        </div>
+
+        <ul class="checks">
+          <li><strong>Straight answers</strong>Updates from the people actually running your load.</li>
+          <li><strong>Safety first</strong>Well-kept equipment and careful, professional driving.</li>
+          <li><strong>Honest pricing</strong>Clear quotes up front, with no surprise fees.</li>
+          <li><strong>Our word is good</strong>We pick up when we say we will and deliver when we say we will.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="edge edge-out-of-dirt" aria-hidden="true">
+      <svg viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 0V12L30 8L58 18L88 10L118 20L150 9L180 17L212 11L244 21L274 9L308 18L338 12L370 22L402 10L434 19L466 13L498 22L528 10L560 17L592 9L626 20L656 12L688 21L720 10L752 18L784 12L816 22L848 11L880 19L912 9L944 18L974 12L1000 20V0Z"/></svg>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-cream grain" id="about">
+      <div class="container about about-solo">
+        <div>
+          <p class="eyebrow">Our Story</p>
+          <h2>Meet Dick &amp; Lorie</h2>
+          <p>
+            L &amp; D Barnhart Transportation is a family business started by Dick and Lorie. It's built on
+            hard work, straight talk and the belief that in this business, your word is everything.
+          </p>
+          <p>
+            Whether you're shipping one load or running a regular route, we'd love to earn your
+            business and keep it.
+          </p>
+          <p class="signature">Dick &amp; Lorie</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Got a load that needs to move?</h2>
+          <p>Tell us where it's going. We'll get you a straight answer fast.</p>
+        </div>
+        <a href="#contact" class="btn btn-dark">Get a Free Quote</a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk about your load</h2>
+          <p>Fill out the form or give us a call. We'll get back to you quickly.</p>
+
+
+          <ul class="contact-list">
+            <li><span>Phone</span> <a href="tel:+13604709210">(360) 470-9210</a></li>
+            <li><span>Email</span> <a href="mailto:loriebarnhart1969@gmail.com">loriebarnhart1969@gmail.com</a></li>
+            <li><span>Based in</span> Elma, Washington</li>
+            <li><span>Hours</span> 8 AM – 7 PM</li>
+          </ul>
+        </div>
+
+        <form class="form" id="quote-form">
+          <label>Name
+            <input type="text" name="name" required autocomplete="name" placeholder="Your name">
+          </label>
+          <label>Phone or Email
+            <input type="text" name="contact" required placeholder="How should we reach you?">
+          </label>
+          <div class="row">
+            <label>Pickup Location
+              <input type="text" name="pickup" placeholder="City, State">
+            </label>
+            <label>Delivery Location
+              <input type="text" name="delivery" placeholder="City, State">
+            </label>
+          </div>
+          <label>Tell us about your load
+            <textarea name="details" rows="4" placeholder="What is it, how much does it weigh, and when does it need to be there?"></textarea>
+          </label>
+          <button type="submit" class="btn">Send Request</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="tread" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="logo">
+          <span class="logo-mark">L&amp;D</span>
+          <span class="logo-text">Barnhart<small>Transportation LLC</small></span>
+        </a>
+        <p class="footer-tag">Family owned. Driven to deliver.</p>
+      </div>
+      <div class="footer-right">
+
+        <p class="dot-numbers">USDOT #6599285 &middot; MC #80304619</p>
+        <p class="copy">&copy; <span id="year">2026</span> L &amp; D Barnhart Transportation LLC. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
