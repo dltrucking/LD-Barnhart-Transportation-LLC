@@ -34,7 +34,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 //    The "reveal" class is only added here, so if JavaScript is off
 //    everything still shows up normally.
 const revealTargets = document.querySelectorAll(
-  ".card, .checks li, .about > *, .contact > *, .cta-inner"
+  ".card, .checks li, .about > *, .driver > *, .contact > *, .cta-inner"
 );
 
 if ("IntersectionObserver" in window) {

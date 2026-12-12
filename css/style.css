@@ -528,3 +528,88 @@ h1, h2, h3 {
   box-shadow: 0 30px 60px -20px rgba(61, 43, 31, 0.45), 0 0 0 6px var(--white);
 }
 .about-solo { grid-template-columns: 1fr; max-width: 760px; }
+
+/* ---------- Driver section + CDL card ---------- */
+.driver { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+.driver h2 { margin-bottom: 1.2rem; }
+.driver > div > p { color: var(--muted); margin-bottom: 1rem; font-size: 1.05rem; }
+
+.cdl-card {
+  background: linear-gradient(160deg, #fffdf8 0%, var(--sand) 100%);
+  border: 1px solid var(--sand-2);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 1.8rem;
+  position: relative;
+  overflow: hidden;
+}
+.cdl-card::before {               /* rust stripe across the top, like an ID card */
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--rust), var(--amber));
+}
+.cdl-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.cdl-label {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dirt);
+}
+.cdl-years {
+  background: var(--ink);
+  color: var(--amber);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cdl-class strong {
+  display: block;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 3.2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.cdl-class p { color: var(--muted); margin: 0.5rem 0 1.4rem; }
+.cdl-sub {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dirt);
+  margin-bottom: 0.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--sand-2);
+}
+.cdl-endorsements { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.cdl-endorsements li {
+  display: flex; align-items: center; gap: 0.7rem;
+  background: var(--white);
+  border: 1px solid #efe5d6;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-weight: 600;
+}
+.cdl-endorsements span {
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--rust);
+  color: var(--white);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 900px) {
+  .driver { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 420px) {
+  .cdl-endorsements { grid-template-columns: 1fr; }
+}
