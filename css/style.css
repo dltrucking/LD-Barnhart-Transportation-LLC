@@ -390,7 +390,8 @@ h1, h2, h3 {
 .cta-band p { color: #ffe8dc; margin-top: 0.3rem; }
 
 /* ---------- Contact ---------- */
-.contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+.contact { display: grid; grid-template-columns: 1fr; }
+.contact > div { max-width: 720px; }
 .contact h2 { margin-bottom: 1rem; }
 .contact > div > p { color: var(--muted); }
 
@@ -407,35 +408,6 @@ h1, h2, h3 {
 }
 .contact-list a { font-weight: 600; }
 .contact-list a:hover { color: var(--rust); }
-
-.form {
-  background: var(--cream);
-  border: 1px solid #efe5d6;
-  border-top: 5px solid var(--rust);
-  padding: 2rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  display: grid;
-  gap: 1rem;
-}
-.form label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.9rem; color: var(--ink); }
-.form input, .form textarea {
-  font: inherit;
-  font-weight: 400;
-  padding: 0.8rem 0.95rem;
-  border: 1px solid var(--sand-2);
-  border-radius: 10px;
-  background: var(--white);
-  color: var(--ink);
-}
-.form input::placeholder, .form textarea::placeholder { color: #a8998a; }
-.form input:focus, .form textarea:focus {
-  outline: 3px solid rgba(242, 177, 52, 0.5);
-  border-color: var(--rust);
-}
-.form .btn { justify-self: start; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.form-note { font-size: 0.9rem; color: var(--dirt); min-height: 1.2em; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #cdbfae; padding-bottom: 2.5rem; }
@@ -501,7 +473,6 @@ h1, h2, h3 {
 }
 
 @media (max-width: 560px) {
-  .row { grid-template-columns: 1fr; }
   .logo-text { font-size: 1.35rem; }
   .logo-text small { font-size: 0.62rem; letter-spacing: 2px; }
   .hero-actions .btn { width: 100%; justify-content: center; }
@@ -617,12 +588,7 @@ h1, h2, h3 {
   color: var(--ink);
 }
 .service-note svg { width: 18px; height: 18px; fill: none; stroke: var(--rust); stroke-width: 2.2; }
-.form-hint { font-size: 0.85rem; color: var(--dirt); margin-top: -0.4rem; }
-.botcheck { display: none; }
-.form-note.success { color: #2f6b2f; font-weight: 600; }
-.form-note.error { color: var(--rust); font-weight: 600; }
-.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
-/* "I am human" box (shown after a first request). Padding is trimmed on small phones so it fits. */
-.captcha-box { margin: 0.2rem 0; }
-@media (max-width: 420px) { .form { padding: 1.2rem; } }
+/* Call / email buttons in the contact section */
+.contact-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; }
+@media (max-width: 560px) { .contact-actions .btn { width: 100%; justify-content: center; } }
