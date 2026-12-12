@@ -367,6 +367,7 @@ h1, h2, h3 {
   padding: 1rem;
 }
 .photo-placeholder svg { width: 54px; fill: none; stroke: var(--dirt-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.photo-frame img { width: 100%; height: auto; aspect-ratio: 717 / 645; object-fit: cover; }
 .photo-frame figcaption {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 700;
