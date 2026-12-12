@@ -622,3 +622,7 @@ h1, h2, h3 {
 .form-note.success { color: #2f6b2f; font-weight: 600; }
 .form-note.error { color: var(--rust); font-weight: 600; }
 .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+/* "I am human" box (shown after a first request). Padding is trimmed on small phones so it fits. */
+.captcha-box { margin: 0.2rem 0; }
+@media (max-width: 420px) { .form { padding: 1.2rem; } }

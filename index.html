@@ -463,6 +463,8 @@
           <label>Tell us about your load
             <textarea name="Load Details" rows="4" maxlength="1500" placeholder="What is it, how much does it weigh (up to 7,900 lbs), and when does it need to be there?"></textarea>
           </label>
+          <!-- "I am human" box (hCaptcha). Hidden until a request has been sent from this browser. -->
+          <div id="captcha-box" class="captcha-box" hidden></div>
           <!-- Spam trap: real people never see or tick this box, bots often do -->
           <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn" id="quote-submit">Send Request</button>

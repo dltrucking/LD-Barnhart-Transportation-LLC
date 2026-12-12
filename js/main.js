@@ -63,11 +63,14 @@ const WEB3FORMS_KEY = "2038c41c-9bd6-4e87-a979-3f7fd1275892";
 const form = document.getElementById("quote-form");
 const note = document.getElementById("form-note");
 const submitBtn = document.getElementById("quote-submit");
+const captchaBox = document.getElementById("captcha-box");
 
 // ---- Spam protection settings ----
-const COOLDOWN_MS = 60 * 1000;               // wait 1 minute between requests
-const REMEMBER_MS = 24 * 60 * 60 * 1000;     // remember what was sent for 24 hours
+const COOLDOWN_MS = 60 * 1000;                // wait 1 minute between requests
+const REMEMBER_MS = 7 * 24 * 60 * 60 * 1000;  // this browser remembers sent requests for 7 days
 const PHONE = "(360) 470-9210";
+// hCaptcha site key that Web3Forms provides for its free plan
+const CAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 
 function showMessage(text, type) {
   note.className = "form-note " + type;
@@ -101,6 +104,34 @@ function fingerprint(data) {
   return String(hash);
 }
 
+// ---- "I am human" box: only shown once a request has already been sent ----
+let captchaWidget = null;
+let captchaRequested = false;
+
+function showCaptcha() {
+  captchaBox.hidden = false;
+  if (captchaWidget !== null || captchaRequested) return;   // already on the page or loading
+  captchaRequested = true;
+  window.ldCaptchaReady = () => {
+    captchaWidget = window.hcaptcha.render(captchaBox, { sitekey: CAPTCHA_SITEKEY });
+  };
+  const script = document.createElement("script");
+  script.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=ldCaptchaReady";
+  script.async = true;
+  script.defer = true;
+  document.head.appendChild(script);
+}
+
+// Un-ticks the box (done after each request is sent)
+function resetCaptcha() {
+  if (captchaWidget !== null) {
+    try { window.hcaptcha.reset(captchaWidget); } catch (e) {}
+  }
+}
+
+// If this browser already sent a request, the box is there from the start
+if (recentSent().length) showCaptcha();
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(form);
@@ -126,6 +157,22 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  // 3) Already sent one before? Then the "I am human" box has to be ticked.
+  if (sent.length) {
+    showCaptcha();
+    const token = captchaWidget !== null && window.hcaptcha ? window.hcaptcha.getResponse(captchaWidget) : "";
+    if (!token) {
+      showMessage(
+        captchaWidget === null
+          ? "The \"I am human\" box is still loading. Please try again in a moment, or call us at " + PHONE + "."
+          : "Please tick the \"I am human\" box to send another request.",
+        "error"
+      );
+      return;
+    }
+    data.append("h-captcha-response", token);
+  }
+
   // ---- All good: send it to Web3Forms, which emails Lorie ----
   data.delete("botcheck");
   data.append("access_key", WEB3FORMS_KEY);
@@ -148,6 +195,8 @@ form.addEventListener("submit", async (event) => {
       rememberSent(id);
       showMessage("Thanks! Your request was sent. We'll get back to you soon.", "success");
       form.reset();
+      showCaptcha();   // the next request will need the box ticked
+      resetCaptcha();
     } else {
       throw new Error(result.message);
     }
