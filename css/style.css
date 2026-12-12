@@ -398,7 +398,7 @@ h1, h2, h3 {
 .contact-list li { padding: 0.75rem 0; border-bottom: 1px dashed var(--sand-2); }
 .contact-list li span {
   display: inline-block;
-  width: 6rem;
+  width: 6.5rem;
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 1.5px;
