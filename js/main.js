@@ -54,26 +54,51 @@ if ("IntersectionObserver" in window) {
   revealTargets.forEach((el) => observer.observe(el));
 }
 
-// 5) Quote form: for now this opens the visitor's email app with the
-//    details filled in, addressed to Lorie. Later we can switch to a form
-//    service like Formspree so it sends without an email app.
-const EMAIL = "loriebarnhart1969@gmail.com";
+// 5) Quote form: sends the request to Web3Forms, which emails it to Lorie
+//    (loriebarnhart1969@gmail.com). The visitor stays on the page.
+//    This access key is meant to be public. It only tells Web3Forms
+//    which inbox to send to.
+const WEB3FORMS_KEY = "2038c41c-9bd6-4e87-a979-3f7fd1275892";
 
-document.getElementById("quote-form").addEventListener("submit", (event) => {
+const form = document.getElementById("quote-form");
+const note = document.getElementById("form-note");
+const submitBtn = document.getElementById("quote-submit");
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const data = new FormData(event.target);
 
-  const subject = `Quote request from ${data.get("name")}`;
-  const body =
-    `Name: ${data.get("name")}\n` +
-    `Phone/Email: ${data.get("contact")}\n` +
-    `Pickup: ${data.get("pickup")}\n` +
-    `Delivery: ${data.get("delivery")}\n\n` +
-    `${data.get("details")}`;
+  // FormData grabs every field by its name="" (Name, Phone or Email, ...).
+  // Those names become the labels in Lorie's email.
+  const data = new FormData(form);
+  data.append("access_key", WEB3FORMS_KEY);
+  data.append("subject", `New quote request from ${data.get("Name")}`);
+  data.append("from_name", "L & D Barnhart website");
 
-  window.location.href =
-    `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+  note.className = "form-note";
+  note.textContent = "";
 
-  document.getElementById("form-note").textContent =
-    "Opening your email app. Just press send!";
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+    });
+    const result = await response.json();
+
+    if (result.success) {
+      note.className = "form-note success";
+      note.textContent = "Thanks! Your request was sent. We'll get back to you soon.";
+      form.reset();
+    } else {
+      throw new Error(result.message);
+    }
+  } catch (error) {
+    note.className = "form-note error";
+    note.textContent = "Sorry, that didn't go through. Please call us at (360) 470-9210.";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send Request";
+  }
 });

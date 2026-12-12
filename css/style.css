@@ -630,3 +630,7 @@ h1, h2, h3 {
 }
 .service-note svg { width: 18px; height: 18px; fill: none; stroke: var(--rust); stroke-width: 2.2; }
 .form-hint { font-size: 0.85rem; color: var(--dirt); margin-top: -0.4rem; }
+.botcheck { display: none; }
+.form-note.success { color: #2f6b2f; font-weight: 600; }
+.form-note.error { color: var(--rust); font-weight: 600; }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
