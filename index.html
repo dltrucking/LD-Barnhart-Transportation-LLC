@@ -446,22 +446,22 @@
 
         <form class="form" id="quote-form">
           <label>Name
-            <input type="text" name="Name" required autocomplete="name" placeholder="Your name">
+            <input type="text" name="Name" required maxlength="80" autocomplete="name" placeholder="Your name">
           </label>
           <label>Phone or Email
-            <input type="text" name="Phone or Email" required placeholder="How should we reach you?">
+            <input type="text" name="Phone or Email" required maxlength="100" placeholder="How should we reach you?">
           </label>
           <div class="row">
             <label>Pickup Location
-              <input type="text" name="Pickup Location" placeholder="City, WA">
+              <input type="text" name="Pickup Location" maxlength="80" placeholder="City, WA">
             </label>
             <label>Delivery Location
-              <input type="text" name="Delivery Location" placeholder="City, WA">
+              <input type="text" name="Delivery Location" maxlength="80" placeholder="City, WA">
             </label>
           </div>
           <p class="form-hint">Pickup and delivery both need to be in Washington State.</p>
           <label>Tell us about your load
-            <textarea name="Load Details" rows="4" placeholder="What is it, how much does it weigh (up to 7,900 lbs), and when does it need to be there?"></textarea>
+            <textarea name="Load Details" rows="4" maxlength="1500" placeholder="What is it, how much does it weigh (up to 7,900 lbs), and when does it need to be there?"></textarea>
           </label>
           <!-- Spam trap: real people never see or tick this box, bots often do -->
           <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">

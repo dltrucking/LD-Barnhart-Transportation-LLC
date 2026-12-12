@@ -64,20 +64,77 @@ const form = document.getElementById("quote-form");
 const note = document.getElementById("form-note");
 const submitBtn = document.getElementById("quote-submit");
 
+// ---- Spam protection settings ----
+const COOLDOWN_MS = 60 * 1000;               // wait 1 minute between requests
+const REMEMBER_MS = 24 * 60 * 60 * 1000;     // remember what was sent for 24 hours
+const PHONE = "(360) 470-9210";
+
+function showMessage(text, type) {
+  note.className = "form-note " + type;
+  note.textContent = text;
+}
+
+// This browser remembers what it has already sent: [{ id, t }, ...]
+// "id" is a short code made from the request's contents, and "t" is the time.
+function recentSent() {
+  try {
+    const all = JSON.parse(localStorage.getItem("quoteSent") || "[]");
+    return all.filter((entry) => Date.now() - entry.t < REMEMBER_MS);
+  } catch (e) {
+    return [];
+  }
+}
+function rememberSent(id) {
+  try {
+    localStorage.setItem("quoteSent", JSON.stringify([...recentSent(), { id, t: Date.now() }]));
+  } catch (e) { /* storage blocked: skip it */ }
+}
+
+// Turns the request's contents into a short code. Capital letters and extra
+// spaces are ignored, so "Elma,  WA" and "elma, wa" count as the same thing.
+function fingerprint(data) {
+  const text = ["Name", "Phone or Email", "Pickup Location", "Delivery Location", "Load Details"]
+    .map((field) => (data.get(field) || "").toLowerCase().replace(/\s+/g, " ").trim())
+    .join("|");
+  let hash = 5381;
+  for (const ch of text) hash = ((hash << 5) + hash + ch.charCodeAt(0)) | 0;
+  return String(hash);
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-
-  // FormData grabs every field by its name="" (Name, Phone or Email, ...).
-  // Those names become the labels in Lorie's email.
   const data = new FormData(form);
+
+  // Hidden trap box ticked = a bot. Pretend it worked and send nothing.
+  if (data.get("botcheck")) {
+    showMessage("Thanks! Your request was sent. We'll get back to you soon.", "success");
+    return;
+  }
+
+  // 1) Same request as one already sent? Don't send it again.
+  const id = fingerprint(data);
+  const sent = recentSent();
+  if (sent.some((entry) => entry.id === id)) {
+    showMessage("You already sent this request. We'll be in touch soon, or call us at " + PHONE + ".", "error");
+    return;
+  }
+
+  // 2) Sent something else less than a minute ago? Ask them to wait.
+  if (sent.length && Date.now() - sent[sent.length - 1].t < COOLDOWN_MS) {
+    const secondsLeft = Math.ceil((COOLDOWN_MS - (Date.now() - sent[sent.length - 1].t)) / 1000);
+    showMessage("Please wait " + secondsLeft + " seconds before sending another request.", "error");
+    return;
+  }
+
+  // ---- All good: send it to Web3Forms, which emails Lorie ----
+  data.delete("botcheck");
   data.append("access_key", WEB3FORMS_KEY);
   data.append("subject", `New quote request from ${data.get("Name")}`);
   data.append("from_name", "L & D Barnhart website");
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending...";
-  note.className = "form-note";
-  note.textContent = "";
+  showMessage("", "");
 
   try {
     const response = await fetch("https://api.web3forms.com/submit", {
@@ -88,15 +145,14 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (result.success) {
-      note.className = "form-note success";
-      note.textContent = "Thanks! Your request was sent. We'll get back to you soon.";
+      rememberSent(id);
+      showMessage("Thanks! Your request was sent. We'll get back to you soon.", "success");
       form.reset();
     } else {
       throw new Error(result.message);
     }
   } catch (error) {
-    note.className = "form-note error";
-    note.textContent = "Sorry, that didn't go through. Please call us at (360) 470-9210.";
+    showMessage("Sorry, that didn't go through. Please call us at " + PHONE + ".", "error");
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Send Request";
